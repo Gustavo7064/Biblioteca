@@ -67,11 +67,13 @@
                 <a asp-controller="Autor" asp-action="Index">Autores</a>
                 <a asp-controller="Editora" asp-action="Index">Editoras</a>
                 <a asp-controller="Genero" asp-action="Index">Gêneros</a>
+                <a asp-controller="Emprestimo" asp-action="Vitrine">Vitrine de Livros</a>
 
                 @* Somente Admin vê Usuários *@
                 @if (role == "Admin")
                 {
-                    <a asp-controller="Usuarios" asp-action="CriarUsuario">Usuários</a>
+                    <a asp-controller="Usuarios" asp-action="CriarUsuario">Cadastro Usuários</a>
+                    <a asp-controller="Usuarios" asp-action="Index">Usuários</a>
                 }
 
                 <span class="spacer"></span>

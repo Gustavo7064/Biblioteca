@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\3amod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj": {}
+    "C:\\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\\ProjetoBiblioteca_Finalizado\\Pasta sem nome\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj": {}
   },
   "projects": {
-    "C:\\Users\\3amod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj": {
+    "C:\\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\\ProjetoBiblioteca_Finalizado\\Pasta sem nome\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\3amod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj",
+        "projectUniqueName": "C:\\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\\ProjetoBiblioteca_Finalizado\\Pasta sem nome\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj",
         "projectName": "ProjetoBiblioteca",
-        "projectPath": "C:\\Users\\3amod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj",
-        "packagesPath": "C:\\Users\\3amod\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\3amod\\Desktop\\ProjetoBiblioteca\\ProjetoBiblioteca\\obj\\",
+        "projectPath": "C:\\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\\ProjetoBiblioteca_Finalizado\\Pasta sem nome\\ProjetoBiblioteca\\ProjetoBiblioteca\\ProjetoBiblioteca.csproj",
+        "packagesPath": "C:\\Users\\joyce\\.nuget\\packages\\",
+        "outputPath": "C:\\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\\ProjetoBiblioteca_Finalizado\\Pasta sem nome\\ProjetoBiblioteca\\ProjetoBiblioteca\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\3amod\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\joyce\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -79,7 +78,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.316/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -17,7 +17,6 @@ namespace ProjetoBiblioteca.Models
         public string Autor { get; set; }
         public string Editora { get; set; }
         public string Genero { get; set; }
-
         public string CapaArquivo { get; set; }
         public List<SelectListItem>AutorNome { get; set; } = new ();
         public List<SelectListItem> EditoraNome { get; set; } = new();

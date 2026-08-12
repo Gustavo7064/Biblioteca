@@ -1,0 +1,31 @@
+﻿@model ProjetoBiblioteca.Models.Editora
+
+@{
+    ViewData["Title"] = "Cadastrar Editora";
+}
+
+<h2>Cadastrar Editora</h2>
+
+<hr />
+
+<form asp-controller="Editora" asp-action="CriarEditora" method="post">
+
+    <div class="form-group mb-3">
+        <label for="nome">Nome da Editora</label>
+        <input type="text"
+               name="nome"
+               id="nome"
+               class="form-control"
+               placeholder="Digite o nome da editora"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salvar
+    </button>
+
+    <a asp-controller="Editora" asp-action="Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>

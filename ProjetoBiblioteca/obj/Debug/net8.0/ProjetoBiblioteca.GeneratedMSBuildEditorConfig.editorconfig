@@ -9,57 +9,97 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = ProjetoBiblioteca
 build_property.RootNamespace = ProjetoBiblioteca
-build_property.ProjectDir = C:\Users\3amod\Desktop\ProjetoBiblioteca\ProjetoBiblioteca\
+build_property.ProjectDir = C:\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\ProjetoBiblioteca_Finalizado\Pasta sem nome\ProjetoBiblioteca\ProjetoBiblioteca\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\3amod\Desktop\ProjetoBiblioteca\ProjetoBiblioteca
+build_property.MSBuildProjectDirectory = C:\ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001\ProjetoBiblioteca_Finalizado\Pasta sem nome\ProjetoBiblioteca\ProjetoBiblioteca
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Auth/Login.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Auth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Home/Index.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Autor/CriarAutor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0b3JcQ3JpYXJBdXRvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Autor/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0b3JcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Editora/CriarEditora.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRWRpdG9yYVxDcmlhckVkaXRvcmEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Editora/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRWRpdG9yYVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Emprestimo/Carrinho.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wcmVzdGltb1xDYXJyaW5oby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Emprestimo/Vitrine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wcmVzdGltb1xWaXRyaW5lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Genero/CriarGenero.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VuZXJvXENyaWFyR2VuZXJvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Genero/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VuZXJvXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Home/Privacy.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Livro/Criar.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Livro/Criar.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cm9cQ3JpYXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Livro/Index.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Livro/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cm9cRWRpdGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Livro/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cm9cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/Error.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Usuarios/CriarUsuario.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Usuarios/CriarUsuario.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JpYXJVc3VhcmlvLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/_ViewImports.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Usuarios/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/_ViewStart.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/3amod/Desktop/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/_Layout.cshtml]
+[C:/ProjetoBiblioteca_Finalizado-20260812T004202Z-1-001/ProjetoBiblioteca_Finalizado/Pasta sem nome/ProjetoBiblioteca/ProjetoBiblioteca/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-xwfh5eenkv

@@ -4,37 +4,77 @@
     ViewData["Title"] = "Novo Livro";
 }
 
-<h2>Novo Livro</h2>
+<div class="page-header">
+    <h2>Novo Livro</h2>
+</div>
 
-<form asp-action="Criar" method="post">
-    @Html.AntiForgeryToken()
+<div class="card">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation">
+            @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@e.ErrorMessage</div>
+            }
+        </div>
+    }
 
-    <div><label>Título</label><input asp-for="Titulo" required /></div>
+    <form asp-action="Criar" method="post" enctype="multipart/form-data" class="form">
+        @Html.AntiForgeryToken()
 
-    <div>
-        <label>Autor</label>
-        <select asp-for="AutorId" asp-items="ViewBag.Autores">
-            <option value="">(Selecione)</option>
-        </select>
-    </div>
+        <div class="form-grid">
+            <div class="field">
+                <label>Título</label>
+                <input asp-for="Titulo" class="input" required />
+            </div>
 
-    <div>
-        <label>Editora</label>
-        <select asp-for="EditoraId" asp-items="ViewBag.Editoras">
-            <option value="">(Selecione)</option>
-        </select>
-    </div>
+            <div class="field">
+                <label>Autor</label>
+                <select asp-for="AutorId" asp-items="ViewBag.Autores" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
 
-    <div>
-        <label>Gênero</label>
-        <select asp-for="GeneroId" asp-items="ViewBag.Generos">
-            <option value="">(Selecione)</option>
-        </select>
-    </div>
+            <div class="field">
+                <label>Editora</label>
+                <select asp-for="EditoraId" asp-items="ViewBag.Editoras" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
 
-    <div><label>Ano</label><input asp-for="Ano" type="number" /></div>
-    <div><label>ISBN</label><input asp-for="Isbn" /></div>
-    <div><label>Quantidade total</label><input asp-for="QuantidadeTotal" type="number" min="1" value="1" required /></div>
+            <div class="field">
+                <label>Gênero</label>
+                <select asp-for="GeneroId" asp-items="ViewBag.Generos" class="select">
+                    <option value="">(Selecione)</option>
+                </select>
+            </div>
 
-    <button type="submit">Salvar</button>
-</form>
+            <div class="field">
+                <label>Ano</label>
+                <input asp-for="Ano" type="number" class="input" />
+            </div>
+
+            <div class="field">
+                <label>ISBN</label>
+                <input asp-for="Isbn" class="input" />
+            </div>
+
+            <div class="field">
+                <label>Quantidade total</label>
+                <input asp-for="QuantidadeTotal" type="number" min="1" class="input" required />
+            </div>
+
+            <div class="field">
+                <label>Capa do livro</label>
+                <input type="file" name="capa" accept="image/*" class="input" />
+                <small class="hint">Formatos comuns: JPG/PNG. Tamanho moderado.</small>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-light">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+</div>
+

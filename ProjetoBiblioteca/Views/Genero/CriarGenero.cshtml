@@ -1,0 +1,31 @@
+﻿@model ProjetoBiblioteca.Models.Genero
+
+@{
+    ViewData["Title"] = "Cadastrar Gênero";
+}
+
+<h2>Cadastrar Gênero</h2>
+
+<hr />
+
+<form asp-controller="Genero" asp-action="CriarGenero" method="post">
+
+    <div class="form-group mb-3">
+        <label for="nome">Nome do Gênero</label>
+        <input type="text"
+               name="nome"
+               id="nome"
+               class="form-control"
+               placeholder="Digite o nome do gênero"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salvar
+    </button>
+
+    <a asp-controller="Genero" asp-action="Index" class="btn btn-secondary">
+        Voltar
+    </a>
+
+</form>
