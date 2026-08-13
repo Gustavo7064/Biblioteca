@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ProjetoBiblioteca.Models.Livros>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Explorar acervo";
+    var livros = Model?.ToList() ?? new List<ProjetoBiblioteca.Models.Livros>();
+    var categoria = (ViewBag.Categoria as string ?? "").ToLowerInvariant();
+    var tituloCatalogo = categoria switch { "mais-procurados" => "Mais procurados.", "literatura-brasileira" => "Literatura brasileira.", "classicos" => "Clássicos.", "infantojuvenil" => "Infantojuvenil.", "nao-ficcao" => "Não ficção.", _ => "Explore o acervo." };
+    var descricaoCatalogo = categoria switch { "mais-procurados" => "Os títulos mais procurados pelos leitores.", "literatura-brasileira" => "Autores e histórias que fazem parte da nossa literatura.", "classicos" => "Obras que atravessam gerações.", "infantojuvenil" => "Descobertas para ler, imaginar e compartilhar.", "nao-ficcao" => "Ideias, fatos e conhecimento para expandir seus horizontes.", _ => "Encontre uma nova história para levar com você." };
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Catálogo completo</div><h1>@tituloCatalogo</h1><p>@descricaoCatalogo</p></div><a class="btn-primary" href="#catalogo">Ir para os livros <span>↓</span></a></section>
+<section class="page-shell" id="catalogo">
+    @if (TempData["ok"] != null){<div class="flash-message">@TempData["ok"]</div>}
+    <form class="catalog-toolbar author-filter" asp-action="Vitrine" method="get"><input type="hidden" name="q" value="@ViewBag.q" /><input type="hidden" name="categoria" value="@ViewBag.Categoria" /><label for="autorFiltro">Filtrar por autor</label><select id="autorFiltro" name="autor" onchange="this.form.submit()"><option value="">Todos os autores</option>@if (ViewBag.Autores is IEnumerable<(int Id, string Nome)> autores){foreach (var a in autores){<option value="@a.Id" selected="@(ViewBag.Autor?.ToString() == a.Id.ToString() ? "selected" : null)">@a.Nome</option>}}</select></form>
+    <div class="catalog-toolbar"><span class="toolbar-result"><strong>@livros.Count</strong> títulos disponíveis para você</span><span class="toolbar-filter">Ordenar por relevância <span>⌄</span></span></div>
+    @if (!livros.Any())
+    {
+        <div class="empty-state"><h2>Nenhum livro encontrado.</h2><p>Tente outra busca ou volte para explorar a seleção completa.</p><a class="btn-primary" asp-action="Vitrine">Ver todos os livros</a></div>
+    }
+    else
+    {
+        <div class="catalog-grid">
+        @foreach (var l in livros)
+        {
+            <article class="book-card">
+                <div class="book-cover">
+                    @{ var favorito = (ViewBag.Favoritos as HashSet<int> ?? new HashSet<int>()).Contains(l.Id); }
+                    @if (favorito)
+                    {
+                        <form asp-action="Desfavoritar" method="post" class="favorite-form favorite-form-overlay">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@l.Id" /><button class="book-fav is-active" type="submit" aria-label="Remover @l.Titulo dos favoritos">♥</button></form>
+                    }
+                    else
+                    {
+                        <form asp-action="Favoritar" method="post" class="favorite-form favorite-form-overlay">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@l.Id" /><button class="book-fav" type="submit" aria-label="Adicionar @l.Titulo aos favoritos">♡</button></form>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(l.CapaArquivo)) { <img src="~/@l.CapaArquivo" alt="Capa de @l.Titulo" loading="lazy" /> } else { <span class="book-no-cover">Sem capa disponível</span> }
+                </div>
+                <div class="book-info">
+                    <h2 class="book-title">@l.Titulo</h2>
+                    <div class="book-author">@(string.IsNullOrWhiteSpace(l.Autor) ? "Autor não informado" : l.Autor)</div>
+                    <div class="book-meta"><span class="book-status"><i class="status-dot"></i> Disponível para empréstimo</span></div>
+                    <form asp-action="AdicionarAoCarrinho" method="post"><input type="hidden" name="id" value="@l.Id" />@Html.AntiForgeryToken()<button class="btn-borrow" type="submit">Adicionar à solicitação</button></form>
+                </div>
+            </article>
+        }
+        </div>
+    }
+</section>
+<section class="section"><div class="shell editorial-card" style="background:#e6ded0"><div class="section-kicker">Não encontrou o que procurava?</div><h2>Continue a busca. A próxima descoberta está mais perto do que parece.</h2><p>Use a busca no topo para filtrar o acervo por título e encontrar exatamente o que você deseja ler.</p></div></section>

@@ -1,0 +1,7 @@
+﻿@model ProjetoBiblioteca.Models.Editora
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Nova editora";
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Catálogo</div><h1>Nova editora.</h1><p>Adicione uma editora para completar os dados das obras.</p></div></section>
+<section class="page-shell admin-form-layout"><div class="auth-card admin-form-card"><div class="table-eyebrow">Dados editoriais</div><h2 class="admin-form-title">Cadastrar editora</h2><p class="auth-subtitle">A editora ficará disponível no cadastro e na administração dos livros.</p><form asp-controller="Editora" asp-action="CriarEditora" method="post" class="auth-form">@Html.AntiForgeryToken()<label>Nome da editora<input asp-for="nome" placeholder="Ex.: Companhia das Letras" required /></label><span asp-validation-for="nome" class="field-validation-error"></span><div class="form-actions"><button type="submit" class="btn-primary auth-submit">Salvar editora</button><a asp-controller="Editora" asp-action="Index" class="btn-outline">Voltar à lista</a></div></form></div><aside class="admin-form-aside"><span class="table-eyebrow">Acervo</span><h2>Informação editorial bem cuidada.</h2><p>Use a denominação oficial para facilitar a gestão e a pesquisa das publicações.</p></aside></section>

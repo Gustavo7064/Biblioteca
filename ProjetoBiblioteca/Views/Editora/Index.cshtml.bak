@@ -1,0 +1,29 @@
+﻿@model List<ProjetoBiblioteca.Models.Editora>
+
+@{
+    ViewData["Title"] = "Editoras";
+}
+
+<h2>Editoras</h2>
+
+<a asp-controller="Editora" asp-action="CriarEditora" class="btn btn-success mb-3">
+    Nova Editora
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome da Editora</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var editora in Model)
+        {
+            <tr>
+                <td>@editora.Id</td>
+                <td>@editora.nome</td>
+            </tr>
+        }
+    </tbody>
+</table>

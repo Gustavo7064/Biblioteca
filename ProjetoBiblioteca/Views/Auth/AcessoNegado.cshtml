@@ -1,0 +1,5 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Acesso negado";
+}
+<section class="auth-page"><div class="auth-aside"><span class="eyebrow">Área restrita</span><h1>Este espaço é reservado à equipe.</h1><p>O seu perfil de leitor permite explorar o catálogo e fazer empréstimos. A gestão do acervo está disponível apenas para administradores.</p></div><div class="auth-card"><div class="section-kicker">Sem permissão</div><h2>Acesso administrativo</h2><p class="auth-subtitle">Se você é administrador, saia da conta atual e entre com as suas credenciais administrativas.</p><a class="btn-primary auth-submit" asp-controller="Home" asp-action="Index">Voltar ao início <span>↗</span></a></div></section>

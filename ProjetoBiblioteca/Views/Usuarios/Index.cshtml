@@ -1,0 +1,47 @@
+@model List<ProjetoBiblioteca.Models.Usuarios>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Usuários";
+}
+<section class="page-shell page-hero admin-page-hero">
+    <div>
+        <div class="section-kicker">Administração</div>
+        <h1>Usuários.</h1>
+        <p>Controle acessos, perfis e status das contas da biblioteca.</p>
+    </div>
+    <a class="btn-primary" asp-action="CriarUsuario">Novo usuário <span>↗</span></a>
+</section>
+<section class="page-shell admin-table-wrap">
+    @if (TempData["ok"] != null)
+    {
+        <div class="flash-message">@TempData["ok"]</div>
+    }
+    <div class="admin-table-card">
+        <div class="admin-table-heading"><div><span class="table-eyebrow">Base de acesso</span><h2>Contas cadastradas</h2></div><span class="table-count">@Model.Count contas</span></div>
+        <div class="admin-table-scroll">
+            <table class="admin-table">
+                <thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Criado em</th><th>Ações</th></tr></thead>
+                <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><div class="user-cell"><span class="user-avatar">@(string.IsNullOrWhiteSpace(item.nome) ? "U" : item.nome.Substring(0, 1).ToUpper())</span><strong>@item.nome</strong></div></td>
+                            <td class="muted-cell">@item.email</td>
+                            <td><span class="role-pill role-@item.role.ToLowerInvariant()">@item.role</span></td>
+                            <td><span class="status-pill @(item.ativo == 1 ? "status-on" : "status-off")">@(item.ativo == 1 ? "Ativo" : "Inativo")</span></td>
+                            <td class="muted-cell">@item.criado_em</td>
+                            <td><div class="row-actions"><a class="row-action row-action-edit" asp-action="Editar" asp-route-id="@item.id">Editar</a><form asp-action="Excluir" method="post" onsubmit="return confirm('Excluir este usuário? Contas com histórico de empréstimos devem ser apenas inativadas.');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.id" /><button class="row-action row-action-delete" type="submit">Excluir</button></form></div></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="6" class="empty-table">Nenhum usuário cadastrado.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

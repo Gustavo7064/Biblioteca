@@ -1,0 +1,6 @@
+@model ProjetoBiblioteca.Models.Usuarios
+@{
+    ViewData["Title"] = "Novo utilizador";
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Administração</div><h1>Novo utilizador.</h1><p>Crie uma conta e defina o nível de acesso da equipa.</p></div><a class="section-link" asp-action="Index">Voltar à lista</a></section>
+<section class="page-shell"><div class="auth-card admin-form-card"><form asp-action="CriarUsuario" method="post" class="auth-form"><input type="hidden" asp-for="id" />@Html.AntiForgeryToken()<label>Nome<input asp-for="nome" required /></label><label>E-mail<input asp-for="email" type="email" required /></label><label>Senha inicial<input asp-for="senha_hash" type="password" minlength="6" required /></label><label>Perfil<select asp-for="role" required><option value="User">Utilizador</option><option value="Bibliotecario">Bibliotecário</option><option value="Admin">Administrador</option></select></label><button class="btn-primary auth-submit" type="submit">Criar utilizador <span>↗</span></button></form></div></section>

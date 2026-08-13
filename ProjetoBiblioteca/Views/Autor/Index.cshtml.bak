@@ -1,0 +1,23 @@
+﻿@model List<ProjetoBiblioteca.Models.Autor>
+
+<h2>Lista de Autores</h2>
+
+<a asp-controller="Autor" asp-action="CriarAutor">Novo Autor</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome Autor</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var autor in Model)
+        {
+                <tr>
+                    <td>@autor.Id</td>
+                    <td>@autor.nome</td>
+                </tr>
+        }
+    </tbody>
+</table>

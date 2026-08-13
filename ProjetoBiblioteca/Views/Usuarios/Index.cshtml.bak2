@@ -1,0 +1,54 @@
+﻿@model List<ProjetoBiblioteca.Models.Usuarios>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<h2>Usuários</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Perfil</th>
+            <th>Status</th>
+            <th>Criado em</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.id</td>
+                    <td>@usuario.nome</td>
+                    <td>@usuario.email</td>
+                    <td>@usuario.role</td>
+                    <td>
+                        @if (usuario.ativo == 1)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inativo</span>
+                        }
+                    </td>
+                    <td>@usuario.criado_em</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    Nenhum usuário cadastrado.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

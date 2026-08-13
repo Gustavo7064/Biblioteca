@@ -1,0 +1,34 @@
+@model ProjetoBiblioteca.Models.Usuarios
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Novo usuário";
+}
+<section class="page-shell page-hero">
+    <div>
+        <div class="section-kicker">Administração de acessos</div>
+        <h1>Novo usuário.</h1>
+        <p>Crie uma conta interna para um leitor ou membro da equipe.</p>
+    </div>
+</section>
+<section class="page-shell admin-form-layout">
+    <div class="auth-card admin-form-card">
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert-error">@ViewBag.Error</div>
+        }
+        <form asp-action="CriarUsuario" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <label>Nome completo<input asp-for="nome" required /></label>
+            <label>E-mail<input asp-for="email" type="email" required /></label>
+            <label>Senha inicial<input asp-for="senha_hash" type="password" minlength="6" required /></label>
+            <label>Perfil<select asp-for="role"><option value="User">User — leitor</option><option value="Admin">Admin — gestão</option></select></label>
+            <button class="btn-primary auth-submit" type="submit">Criar usuário <span>↗</span></button>
+            <a class="auth-switch" asp-action="Index">Voltar à lista</a>
+        </form>
+    </div>
+    <aside class="admin-form-aside">
+        <span class="table-eyebrow">Nota de segurança</span>
+        <h2>O cadastro público continua protegido.</h2>
+        <p>Visitantes criam apenas contas User. O perfil Admin só pode ser atribuído por esta área interna.</p>
+    </aside>
+</section>

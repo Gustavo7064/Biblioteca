@@ -1,0 +1,77 @@
+@model List<ProjetoBiblioteca.Models.Carrinho>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Minha solicitação";
+}
+
+<section class="page-shell page-hero">
+    <div>
+        <div class="section-kicker">Biblioteca pessoal</div>
+        <h1>Minha solicitação.</h1>
+        <p>Escolha os livros que deseja solicitar. A equipe da biblioteca analisará a disponibilidade antes de aprovar.</p>
+    </div>
+    <a class="section-link" asp-action="Historico">Ver meu histórico ↗</a>
+</section>
+
+<section class="page-shell loan-request-layout">
+    <div class="loan-list">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <h2>Nenhum livro selecionado.</h2>
+                <p>Explore o acervo e adicione livros à sua próxima solicitação.</p>
+                <a class="btn-primary" asp-action="Vitrine">Explorar acervo <span>↗</span></a>
+            </div>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <article class="loan-item">
+                    <div class="loan-thumb">
+                        @if (!string.IsNullOrWhiteSpace(item.CapaArquivo))
+                        {
+                            <img src="~/@item.CapaArquivo" alt="Capa de @item.Titulo" />
+                        }
+                        else
+                        {
+                            <span>Sem capa</span>
+                        }
+                    </div>
+                    <div class="loan-item-copy">
+                        <h2>@item.Titulo</h2>
+                        <p>1 exemplar solicitado</p>
+                    </div>
+                    <form asp-action="RemoverDoCarrinho" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.LivroId" />
+                        <button class="remove-loan" type="submit">Remover</button>
+                    </form>
+                </article>
+            }
+        }
+    </div>
+
+    @if (Model.Any())
+    {
+        <aside class="loan-summary">
+            <div class="section-kicker">Próximo passo</div>
+            <h2>Enviar para análise.</h2>
+            <p>A solicitação não é uma compra. Você receberá a confirmação da biblioteca quando os exemplares forem analisados.</p>
+            <form asp-action="SolicitarEmprestimo" method="post" class="auth-form">
+                <label>
+                    Série escolar
+                    <select name="serie" required>
+                        <option value="">Selecione sua série</option>
+                        <option value="6º">6º ano</option><option value="7º">7º ano</option><option value="8º">8º ano</option><option value="9º">9º ano</option><option value="1º EM">1º EM</option><option value="2º EM">2º EM</option><option value="3º EM">3º EM</option>
+                    </select>
+                </label>
+                <label>
+                    Data desejada para devolução
+                    <input type="date" name="dataPrevista" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" value="@DateTime.Today.AddDays(14).ToString("yyyy-MM-dd")" required />
+                </label>
+                <button class="btn-primary auth-submit" type="submit">Enviar solicitação <span>↗</span></button>
+            </form>
+        </aside>
+    }
+</section>

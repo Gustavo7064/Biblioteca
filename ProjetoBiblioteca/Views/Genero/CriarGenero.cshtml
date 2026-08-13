@@ -1,0 +1,26 @@
+﻿@model ProjetoBiblioteca.Models.Genero
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Novo gênero";
+}
+<section class="page-shell page-hero">
+    <div>
+        <div class="section-kicker">Catálogo</div>
+        <h1>Novo gênero.</h1>
+        <p>Crie uma categoria para organizar a descoberta dos livros.</p>
+    </div>
+</section>
+<section class="page-shell admin-form-layout">
+    <div class="auth-card admin-form-card">
+        <div class="table-eyebrow">Taxonomia do acervo</div>
+        <h2 class="admin-form-title">Cadastrar gênero</h2>
+        <p class="auth-subtitle">O gênero ficará disponível nos filtros e no cadastro de livros.</p>
+        <form asp-controller="Genero" asp-action="CriarGenero" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <label>Nome do gênero<input asp-for="nome" placeholder="Ex.: Literatura brasileira" required /></label>
+            <span asp-validation-for="nome" class="field-validation-error"></span>
+            <div class="form-actions"><button type="submit" class="btn-primary auth-submit">Salvar gênero</button><a asp-controller="Genero" asp-action="Index" class="btn-outline">Voltar à lista</a></div>
+        </form>
+    </div>
+    <aside class="admin-form-aside"><span class="table-eyebrow">Organização</span><h2>Um acervo fácil de explorar.</h2><p>Use nomes claros e consistentes para que os alunos encontrem os livros com rapidez.</p></aside>
+</section>

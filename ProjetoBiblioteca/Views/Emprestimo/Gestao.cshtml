@@ -1,0 +1,84 @@
+@model IEnumerable<ProjetoBiblioteca.Models.EmprestimoResumo>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Gestão de empréstimos";
+}
+
+<section class="page-shell page-hero">
+    <div>
+        <div class="section-kicker">Administração</div>
+        <h1>Empréstimos.</h1>
+        <p>Analise solicitações, acompanhe exemplares ativos e registre devoluções.</p>
+    </div>
+    <span class="section-link">@Model.Count() registros</span>
+</section>
+
+<section class="page-shell loan-admin-list">
+    <form class="catalog-toolbar admin-filter-toolbar" asp-action="Gestao" method="get">
+        <input name="q" value="@ViewBag.Q" placeholder="Buscar aluno, e-mail ou livro" />
+        <select name="serie"><option value="">Todas as séries</option><option value="6º" selected="@(ViewBag.Serie == "6º" ? "selected" : null)">6º</option><option value="7º" selected="@(ViewBag.Serie == "7º" ? "selected" : null)">7º</option><option value="8º" selected="@(ViewBag.Serie == "8º" ? "selected" : null)">8º</option><option value="9º" selected="@(ViewBag.Serie == "9º" ? "selected" : null)">9º</option><option value="1º EM" selected="@(ViewBag.Serie == "1º EM" ? "selected" : null)">1º EM</option><option value="2º EM" selected="@(ViewBag.Serie == "2º EM" ? "selected" : null)">2º EM</option><option value="3º EM" selected="@(ViewBag.Serie == "3º EM" ? "selected" : null)">3º EM</option></select>
+        <select name="status"><option value="">Todos os status</option><option value="Solicitado">Solicitados</option><option value="Aprovado">Aprovados</option><option value="Finalizado">Finalizados</option><option value="Recusado">Recusados</option></select>
+        <button class="btn-primary" type="submit">Filtrar</button><a class="btn-outline" asp-action="Gestao">Limpar</a>
+    </form>
+    <div class="admin-shortcut-row"><a class="btn-outline" asp-action="Pendencias">Alunos pendentes / inadimplentes ↗</a></div>
+    @if (TempData["ok"] != null)
+    {
+        <div class="flash-message">@TempData["ok"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h2>Nenhuma solicitação encontrada.</h2>
+            <p>Quando um leitor enviar uma solicitação, ela aparecerá aqui.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <article class="admin-loan-card">
+                <div class="admin-loan-top">
+                    <div>
+                        <span class="loan-id">Solicitação #@item.Id</span>
+                        <h2>@item.Leitor <span class="series-badge">@item.Serie</span></h2>
+                        <p>@item.EmailLeitor · @item.Livros</p>
+                    </div>
+                    <span class="loan-status status-@item.Status.ToLowerInvariant()">@item.Status</span>
+                </div>
+                <div class="admin-loan-meta">
+                    <span>Enviada em @item.DataEmprestimo.ToString("dd/MM/yyyy HH:mm")</span>
+                    <span>Devolução desejada: @item.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</span>
+                    <span>@(item.Status == "Aprovado" || item.Status == "Ativo" || item.Status == "Finalizado" ? "Aceito por: " : item.Status == "Recusado" ? "Recusado por: " : "Responsável: ")@(string.IsNullOrWhiteSpace(item.ResponsavelNome) ? (string.IsNullOrWhiteSpace(item.Administrador) ? "Aguardando análise" : item.Administrador) : item.ResponsavelNome)@(string.IsNullOrWhiteSpace(item.ResponsavelIdentificacao) ? "" : " · ID: " + item.ResponsavelIdentificacao)</span>
+                </div>
+                <div class="admin-loan-actions">
+                    @if (item.Status == "Solicitado")
+                    {
+                        <form asp-action="Aprovar" method="post" class="approval-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <div class="approval-fields">
+                                <label>Nome da bibliotecária<input type="text" name="nomeBibliotecaria" required minlength="3" placeholder="Ex.: Maria da Silva" /></label>
+                                <label>Número de identificação<input type="text" name="identificacaoBibliotecaria" required minlength="2" placeholder="Ex.: BIB-024" /></label>
+                            </div>
+                            <button class="btn-primary" type="submit">Aceitar e registrar identificação</button>
+                        </form>
+                        <form asp-action="Recusar" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn-outline-danger" type="submit">Recusar</button>
+                        </form>
+                    }
+                    else if (item.Status == "Aprovado" || item.Status == "Ativo")
+                    {
+                        <form asp-action="Finalizar" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn-outline" type="submit">Registrar devolução</button>
+                        </form>
+                    }
+                </div>
+            </article>
+        }
+    }
+</section>

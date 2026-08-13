@@ -1,0 +1,25 @@
+@model IEnumerable<ProjetoBiblioteca.Models.EmprestimoResumo>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Pendências dos alunos";
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Acompanhamento escolar</div><h1>Pendências.</h1><p>Encontre alunos com devoluções atrasadas, inadimplências ou observações da biblioteca.</p></div><span class="section-link">@Model.Count() alunos</span></section>
+<section class="page-shell loan-admin-list">
+    <form class="catalog-toolbar admin-filter-toolbar" asp-action="Pendencias" method="get"><input name="q" value="@ViewBag.Q" placeholder="Buscar aluno ou e-mail" /><select name="serie"><option value="">Todas as séries</option><option value="6º">6º</option><option value="7º">7º</option><option value="8º">8º</option><option value="9º">9º</option><option value="1º EM">1º EM</option><option value="2º EM">2º EM</option><option value="3º EM">3º EM</option></select><select name="tipo"><option value="">Todos os tipos</option><option value="Pendente">Pendentes</option><option value="Inadimplente">Inadimplentes</option><option value="Observação">Observações</option></select><button class="btn-primary" type="submit">Filtrar</button><a class="btn-outline" asp-action="Pendencias">Limpar</a></form>
+    @if (TempData["ok"] != null){<div class="flash-message">@TempData["ok"]</div>}
+    @if (!Model.Any())
+    {
+        <div class="empty-state"><h2>Nenhuma pendência encontrada.</h2><p>A busca atual não encontrou alunos para acompanhar.</p></div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <article class="admin-loan-card pending-card">
+                <div class="admin-loan-top"><div><span class="loan-id">Aluno</span><h2>@item.Leitor <span class="series-badge">@item.Serie</span></h2><p>@item.EmailLeitor · @item.Livros</p></div><span class="loan-status status-@(item.TipoOcorrencia.ToLowerInvariant())">@item.TipoOcorrencia</span></div>
+                <div class="admin-loan-meta"><span>Prazo: @item.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</span><span>Registro atual: @item.Observacao</span><span>Por: @(string.IsNullOrWhiteSpace(item.RegistradoPor) ? "Sistema" : item.RegistradoPor)</span></div>
+                <form asp-action="AdicionarOcorrencia" method="post" class="occurrence-form">@Html.AntiForgeryToken()<input type="hidden" name="idLeitor" value="@item.IdLeitor" /><label>Tipo<select name="tipo"><option value="Pendente">Pendente</option><option value="Inadimplente">Inadimplente</option><option value="Observação">Observação</option></select></label><label class="occurrence-text">Observação<textarea name="texto" rows="2" required placeholder="Ex.: aluno contactado pela secretaria; aguarda devolução..."></textarea></label><button class="btn-outline" type="submit">Registrar observação</button></form>
+            </article>
+        }
+    }
+</section>
