@@ -1,0 +1,29 @@
+﻿@model List<ProjetoBiblioteca.Models.Genero>
+
+@{
+    ViewData["Title"] = "Gêneros";
+}
+
+<h2>Gêneros</h2>
+
+<a asp-controller="Genero" asp-action="CriarGenero" class="btn btn-success mb-3">
+    Novo Gênero
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome do Gênero</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var genero in Model)
+        {
+            <tr>
+                <td>@genero.Id</td>
+                <td>@genero.nome</td>
+            </tr>
+        }
+    </tbody>
+</table>

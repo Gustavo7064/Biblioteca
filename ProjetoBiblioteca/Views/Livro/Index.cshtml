@@ -1,0 +1,49 @@
+@model IEnumerable<ProjetoBiblioteca.Models.Livros>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Livros";
+}
+<section class="page-shell page-hero admin-page-hero">
+    <div>
+        <div class="section-kicker">Gestão do catálogo</div>
+        <h1>Livros.</h1>
+        <p>Edite obras, capas, metadados e disponibilidade do acervo.</p>
+    </div>
+    <a class="btn-primary" asp-action="Criar">Novo livro <span>↗</span></a>
+</section>
+<section class="page-shell admin-table-wrap">
+    @if (TempData["ok"] != null)
+    {
+        <div class="flash-message">@TempData["ok"]</div>
+    }
+    <div class="admin-table-card">
+        <div class="admin-table-heading"><div><span class="table-eyebrow">Acervo completo</span><h2>Obras cadastradas</h2></div><span class="table-count">@Model.Count() livros</span></div>
+        <div class="admin-table-scroll">
+            <table class="admin-table books-admin-table">
+                <thead><tr><th>Obra</th><th>Autor</th><th>Classificação</th><th>Ano / ISBN</th><th>Disponibilidade</th><th>Ações</th></tr></thead>
+                <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        var capaUrl = string.IsNullOrWhiteSpace(item.CapaArquivo) ? null : Url.Content("~/" + item.CapaArquivo.Replace("\\", "/"));
+                        var disponivel = item.QuantidadeDisponivel > 0;
+                        <tr>
+                            <td><div class="book-admin-cell"><div class="book-admin-thumb">@if(capaUrl != null){<img src="@capaUrl" alt="Capa de @item.Titulo" />}else{<span>Sem capa</span>}</div><strong>@item.Titulo</strong></div></td>
+                            <td class="muted-cell">@(item.Autor ?? "Não informado")</td>
+                            <td><span class="book-genre-pill">@(item.Genero ?? "Sem gênero")</span></td>
+                            <td class="muted-cell">@(item.Ano?.ToString() ?? "—")<br />@(string.IsNullOrWhiteSpace(item.Isbn) ? "Sem ISBN" : item.Isbn)</td>
+                            <td><span class="status-pill @(disponivel ? "status-on" : "status-off")">@item.QuantidadeDisponivel / @item.QuantidadeTotal @(disponivel ? "disponíveis" : "indisponível")</span></td>
+                            <td><div class="row-actions"><a class="row-action row-action-edit" asp-action="Editar" asp-route-id="@item.Id">Editar</a><form asp-action="Excluir" method="post" onsubmit="return confirm('Excluir este livro?');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.Id" /><button class="row-action row-action-delete" type="submit">Excluir</button></form></div></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="6" class="empty-table">Nenhum livro cadastrado.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

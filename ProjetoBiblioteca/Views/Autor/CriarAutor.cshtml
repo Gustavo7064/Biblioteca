@@ -1,0 +1,7 @@
+﻿@model ProjetoBiblioteca.Models.Autor
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Novo autor";
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Catálogo</div><h1>Novo autor.</h1><p>Adicione um autor para vincular às obras do acervo.</p></div></section>
+<section class="page-shell admin-form-layout"><div class="auth-card admin-form-card"><div class="table-eyebrow">Dados editoriais</div><h2 class="admin-form-title">Cadastrar autor</h2><p class="auth-subtitle">O autor ficará disponível nos filtros e nos formulários de livros.</p><form asp-controller="Autor" asp-action="CriarAutor" method="post" class="auth-form">@Html.AntiForgeryToken()<label>Nome do autor<input asp-for="nome" placeholder="Ex.: Machado de Assis" required /></label><span asp-validation-for="nome" class="field-validation-error"></span><div class="form-actions"><button type="submit" class="btn-primary auth-submit">Salvar autor</button><a asp-controller="Autor" asp-action="Index" class="btn-outline">Voltar à lista</a></div></form></div><aside class="admin-form-aside"><span class="table-eyebrow">Curadoria</span><h2>Autores que aproximam leitores.</h2><p>Cadastre o nome completo para manter a busca e os créditos editoriais consistentes.</p></aside></section>

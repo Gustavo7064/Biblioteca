@@ -1,0 +1,28 @@
+@model ProjetoBiblioteca.Models.Livros
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Novo livro";
+}
+<section class="page-shell page-hero"><div><div class="section-kicker">Gestão do catálogo</div><h1>Novo livro.</h1><p>Cadastre uma obra com metadados completos e uma capa pronta para o acervo.</p></div></section>
+<section class="page-shell admin-form-layout">
+    <div class="auth-card admin-form-card">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert-error">@string.Join(" ", ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage))</div>
+        }
+        <form asp-action="Criar" method="post" enctype="multipart/form-data" class="auth-form">
+            @Html.AntiForgeryToken()
+            <label>Título<input asp-for="Titulo" required /></label>
+            <label>Autor<select asp-for="AutorId" asp-items="ViewBag.Autores"><option value="">Selecione</option></select></label>
+            <label>Editora<select asp-for="EditoraId" asp-items="ViewBag.Editoras"><option value="">Selecione</option></select></label>
+            <label>Gênero<select asp-for="GeneroId" asp-items="ViewBag.Generos"><option value="">Selecione</option></select></label>
+            <label>Ano<input asp-for="Ano" type="number" /></label>
+            <label>ISBN<input asp-for="Isbn" /></label>
+            <label>Quantidade total<input asp-for="QuantidadeTotal" type="number" min="1" required /></label>
+            <label>Capa do livro <span class="field-hint">JPG, PNG ou WEBP</span><input type="file" name="capa" accept=".jpg,.jpeg,.png,.webp" /></label>
+            <button class="btn-primary auth-submit" type="submit">Cadastrar livro <span>↗</span></button>
+            <a class="auth-switch" asp-action="Index">Voltar ao catálogo</a>
+        </form>
+    </div>
+    <aside class="admin-form-aside"><span class="table-eyebrow">Curadoria</span><h2>Um bom registro começa pela capa.</h2><p>Use uma imagem nítida e mantenha autor, gênero e editora corretamente associados para que os filtros funcionem.</p></aside>
+</section>

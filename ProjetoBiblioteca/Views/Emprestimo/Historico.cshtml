@@ -1,0 +1,39 @@
+@model IEnumerable<ProjetoBiblioteca.Models.EmprestimoResumo>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Meu histórico";
+}
+
+<section class="page-shell page-hero">
+    <div>
+        <div class="section-kicker">Seu espaço de leitura</div>
+        <h1>Meu histórico.</h1>
+        <p>Acompanhe o andamento das suas solicitações de empréstimo.</p>
+    </div>
+    <a class="section-link" asp-action="Vitrine">Continuar explorando ↗</a>
+</section>
+
+<section class="page-shell history-list">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h2>Ainda não há solicitações.</h2>
+            <p>Quando você escolher um livro, ele aparecerá aqui.</p>
+            <a class="btn-primary" asp-action="Vitrine">Explorar o acervo <span>↗</span></a>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <article class="history-card">
+                <div>
+                    <span class="loan-id">Solicitação #@item.Id</span>
+                    <h2>@item.Livros</h2>
+                    <p>Série: <strong>@item.Serie</strong> · Enviada em @item.DataEmprestimo.ToString("dd/MM/yyyy HH:mm") · Devolução desejada: @item.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</p>@if (!string.IsNullOrWhiteSpace(item.Administrador)){<p class="decision-by">@(item.Status == "Recusado" ? "Recusado por" : "Aceito por"): <strong>@(string.IsNullOrWhiteSpace(item.ResponsavelNome) ? item.Administrador : item.ResponsavelNome)</strong>@if (!string.IsNullOrWhiteSpace(item.ResponsavelIdentificacao)){<span> · ID: @item.ResponsavelIdentificacao</span>}</p>}
+                </div>
+                <span class="loan-status status-@item.Status.ToLowerInvariant()">@item.Status</span>
+            </article>
+        }
+    }
+</section>

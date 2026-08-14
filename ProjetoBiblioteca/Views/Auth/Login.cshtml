@@ -1,0 +1,19 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Entrar";
+}
+<section class="auth-page">
+    <div class="auth-aside"><span class="eyebrow">Bem-vindo de volta</span><h1>Volte para<br />as suas histórias.</h1><p>Entre na sua conta para continuar explorando o acervo e acompanhar os seus empréstimos.</p><div class="auth-note">♡ <span>O seu espaço de leitura começa aqui.</span></div></div>
+    <div class="auth-card"><div class="section-kicker">Acesso à conta</div><h2>Entrar no Acervo.</h2><p class="auth-subtitle">Use o e-mail e a senha da sua conta.</p>
+        @if (TempData["ok"] != null){<div class="flash-message">@TempData["ok"]</div>}
+        @if (ViewBag.Error != null){<div class="alert-error">@ViewBag.Error</div>}
+        <form asp-action="Login" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <label>E-mail<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Senha<input type="password" name="senha" required autocomplete="current-password" /></label>
+            <button class="btn-primary auth-submit" type="submit">Entrar na minha conta <span>↗</span></button>
+        </form>
+        <p class="auth-switch">Ainda não possui conta? <a asp-action="Cadastro" asp-route-returnUrl="@ViewBag.ReturnUrl">Criar conta grátis</a></p>
+    </div>
+</section>

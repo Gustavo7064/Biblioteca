@@ -1,0 +1,84 @@
+﻿@using ProjetoBiblioteca.Autenticacao
+@{
+    var isLogged = Context.Session.GetInt32(SessionKeys.UserId).HasValue;
+    var role = Context.Session.GetString(SessionKeys.UserRole);
+    var userName = Context.Session.GetString(SessionKeys.UserName);
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>@ViewData["Title"] — Acervo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="utility-bar">
+        <div class="shell utility-inner">
+            <span><span class="utility-dot"></span> Acervo digital em expansão</span>
+            <div class="utility-links">
+                <a asp-controller="Home" asp-action="Privacy">Como funciona</a>
+                <span>•</span>
+                <span>Leitura para todos, todos os dias</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="shell header-main">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Acervo, início">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span class="brand-copy"><strong>acervo</strong><small>uma biblioteca viva</small></span>
+            </a>
+            <form class="global-search" asp-controller="Emprestimo" asp-action="Vitrine" method="get">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+                <input name="q" value="@ViewBag.q" placeholder="Busque por título, autor ou assunto" autocomplete="off" />
+                <button type="submit">Buscar</button>
+            </form>
+            <div class="header-actions">
+                <a class="header-action" asp-controller="Emprestimo" asp-action="Favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.7 4.7 0 0 1 8 4a4.8 4.8 0 0 1 4 2.2A4.8 4.8 0 0 1 16 4a4.7 4.7 0 0 1 4.8 4.7Z"></path></svg><span>Favoritos</span></a>
+                @if (isLogged)
+                {
+                    <a class="header-action" asp-controller="Emprestimo" asp-action="Carrinho" aria-label="Solicitação"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H6"></path><circle cx="9" cy="19" r="1.2"></circle><circle cx="17" cy="19" r="1.2"></circle></svg><span>Minha solicitação</span></a><a class="header-action" asp-controller="Emprestimo" asp-action="Historico"><span>Histórico</span></a>
+                    <div class="account-menu"><span class="avatar">@(string.IsNullOrWhiteSpace(userName) ? "A" : userName.Substring(0, 1).ToUpper())</span><span class="account-name">Olá, @userName</span></div><form class="header-logout-form" asp-controller="Auth" asp-action="Logout" method="post">@Html.AntiForgeryToken()<button class="header-logout" type="submit" aria-label="Sair da conta">Sair</button></form>
+                }
+                else
+                {
+                    <a class="header-action login-link" asp-controller="Auth" asp-action="Login"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.6-3.4 3-5.2 6.5-5.2s5.9 1.8 6.5 5.2"></path></svg><span>Entrar</span></a><a class="header-signup" asp-controller="Auth" asp-action="Cadastro">Criar conta</a>
+                }
+            </div>
+        </div>
+        <nav class="main-nav shell" aria-label="Navegação principal">
+            <a class="nav-all" asp-controller="Emprestimo" asp-action="Vitrine"><span class="hamburger">Menu</span><span>Explorar acervo</span></a>
+            <a asp-controller="Emprestimo" asp-action="Vitrine" asp-route-categoria="mais-procurados">Mais procurados</a>
+            <a asp-controller="Emprestimo" asp-action="Vitrine" asp-route-categoria="literatura-brasileira">Literatura brasileira</a>
+            <a asp-controller="Emprestimo" asp-action="Vitrine" asp-route-categoria="classicos">Clássicos</a>
+            <a asp-controller="Emprestimo" asp-action="Vitrine" asp-route-categoria="infantojuvenil">Infantojuvenil</a>
+            <a asp-controller="Emprestimo" asp-action="Vitrine" asp-route-categoria="nao-ficcao">Não ficção</a>
+            @if (role == "Admin")
+            {
+                <div class="admin-links"><a asp-controller="Emprestimo" asp-action="Gestao">Empréstimos</a><a asp-controller="Emprestimo" asp-action="Pendencias">Pendências</a><a asp-controller="Livro" asp-action="Index">Livros</a><a asp-controller="Autor" asp-action="Index">Autores</a><a asp-controller="Editora" asp-action="Index">Editoras</a><a asp-controller="Genero" asp-action="Index">Gêneros</a><a asp-controller="Usuarios" asp-action="Index">Usuários</a></div>
+            }
+        </nav>
+    </header>
+
+    <main role="main">@RenderBody()</main>
+
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <div><a class="brand footer-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>acervo</strong><small>uma biblioteca viva</small></span></a><p>Um espaço para descobrir histórias, ideias e novos caminhos através dos livros.</p></div>
+            <div><h3>Explore</h3><a asp-controller="Emprestimo" asp-action="Vitrine">Todos os livros</a><a asp-controller="Emprestimo" asp-action="Vitrine">Destaques</a><a asp-controller="Emprestimo" asp-action="Vitrine">Novidades</a></div>
+            <div><h3>Atendimento</h3><a asp-controller="Home" asp-action="Privacy">Como funciona</a><a href="mailto:contato@acervo.local">Fale conosco</a><span>Segunda a sexta, 9h–18h</span></div>
+            <div><h3>Seu acesso</h3>@if (isLogged){<form asp-controller="Auth" asp-action="Logout" method="post">@Html.AntiForgeryToken()<button class="footer-logout" type="submit">Sair da conta</button></form>}else{<a asp-controller="Auth" asp-action="Login">Entrar na conta</a>}<span>Ambiente seguro e personalizado</span></div>
+        </div>
+        <div class="shell footer-bottom"><span>© @DateTime.Now.Year Acervo. Feito para quem gosta de ler.</span><span>Privacidade · Termos de uso</span></div>
+    </footer>
+    @RenderSection("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

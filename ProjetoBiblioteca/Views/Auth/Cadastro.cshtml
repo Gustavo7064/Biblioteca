@@ -1,0 +1,21 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Criar conta";
+}
+<section class="auth-page">
+    <div class="auth-aside"><span class="eyebrow">Comece por aqui</span><h1>Mais histórias.<br />Mais possibilidades.</h1><p>Crie sua conta gratuita para explorar o acervo, guardar suas descobertas e solicitar empréstimos.</p><div class="auth-note">✦ <span>O cadastro cria uma conta de leitor. Acesso administrativo é reservado à equipe.</span></div></div>
+    <div class="auth-card"><div class="section-kicker">Nova conta</div><h2>Junte-se ao Acervo.</h2><p class="auth-subtitle">Preencha os dados abaixo para começar a explorar.</p>
+        @if (ViewBag.Error != null){<div class="alert-error">@ViewBag.Error</div>}
+        <form asp-action="Cadastro" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <label>Nome completo<input type="text" name="nome" required autocomplete="name" /></label>
+            <label>E-mail<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Série escolar<select name="serie" required><option value="">Selecione sua série</option><option value="6º">6º ano</option><option value="7º">7º ano</option><option value="8º">8º ano</option><option value="9º">9º ano</option><option value="1º EM">1º EM</option><option value="2º EM">2º EM</option><option value="3º EM">3º EM</option></select></label>
+            <label>Senha<input type="password" name="senha" minlength="6" required autocomplete="new-password" /></label>
+            <label>Confirmar senha<input type="password" name="confirmarSenha" minlength="6" required autocomplete="new-password" /></label>
+            <button class="btn-primary auth-submit" type="submit">Criar minha conta <span>↗</span></button>
+        </form>
+        <p class="auth-switch">Já possui uma conta? <a asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl">Entrar agora</a></p>
+    </div>
+</section>
