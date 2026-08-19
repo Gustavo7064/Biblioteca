@@ -161,7 +161,7 @@ Como próximos passos, o projeto pode evoluir com a migração da string de cone
 
 ## Licença
 
-Este projeto pode ser adaptado conforme a licença definida pelo autor ou pelo repositório de origem. Caso ainda não exista uma licença, recomenda-se adicionar um arquivo `LICENSE` antes da publicação pública.
+Este projeto pode ser adaptado conforme a licença definida por Gustavo Lima Goes, desenvolvedor da aplicação
 
 ---
 
