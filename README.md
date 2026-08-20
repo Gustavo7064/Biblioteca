@@ -161,7 +161,7 @@ Como próximos passos, o projeto pode evoluir com a migração da string de cone
 
 ## Licença
 
-Este projeto pode ser adaptado conforme a licença definida por Gustavo Lima Goes, desenvolvedor da aplicação
+Este projeto pode ser adaptado por unicamente e exclusivamente pelo  programador: Gustavo Lima Goes, desenvolvedor da aplicação
 
 ---
 
